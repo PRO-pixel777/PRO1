@@ -1,0 +1,18 @@
+name: bot-cron
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # هر ۵ دقیقه (کمترین فاصله‌ی مجاز در GitHub Actions)
+  workflow_dispatch:         # برای تست دستی از تب Actions
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Call worker /cron
+        env:
+          CRON_URL: ${{ secrets.CRON_URL }}
+        run: |
+          curl -fsS --retry 3 --retry-delay 5 --max-time 30 "$CRON_URL"
+          echo
